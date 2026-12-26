@@ -33,8 +33,9 @@
             customCenter.appendChild(customAdventText)
             customContent.appendChild(customCenter)
             customContent.className = 'contentcontent'
-            body.insertBefore(customTitle, body.childNodes[29])
-            body.insertBefore(customContent, body.childNodes[30])
+            const pin_reminder = document.getElementsByClassName("pin-reminder")[0];
+            pin_reminder.insertAdjacentElement("afterend", customContent);
+            pin_reminder.insertAdjacentElement("afterend", customTitle);
             var customHTML = document.getElementsByClassName('contentcontent')[0].innerHTML
             document.getElementsByClassName('contentcontent')[0].innerHTML = '<br>' + customHTML + '<br>'
         }

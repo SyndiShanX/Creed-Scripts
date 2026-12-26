@@ -240,6 +240,38 @@ img {
 	image-rendering: -moz-crisp-edges;
 	image-rendering: crisp-edges;
 }
+/* Theme tokens: every colour a component or feature file may use, named by
+   role. The values here are the default theme (style 0, "Pokemon Creed").
+   themes/<style id>.css overrides only the ones that differ.
+   Never use a raw theme colour in a component or feature file - use these. */
+:root {
+    /* Page */
+    --color-border: #222222;            /* panel, card and chip borders */
+    --color-surface: rgba(0, 0, 0, .35); /* card and chip background */
+    --color-text-muted: #c8c8c8;        /* helper and secondary text */
+    /* Solid block fill behind row lists. This is the exact recipe the legacy
+       ranks tables used for fifteen years: cells filled with the theme colour,
+       edged black. Themes redefine it only via --color-border above. */
+    --color-panel: var(--color-border);
+    --color-highlight: #ffcc00;         /* headings and hover outlines; matches the link colour */
+    --color-accent: #ffcc00;            /* focus rings, selected and active states */
+    /* Fill of a card that shows a Pokemon's name in its variant colours (the
+       team cards on box.php). The names' two-colour fades are fixed and never
+       adjusted, so the card is what gives way: each theme sets the fill those
+       fades read best on - a near-black tint of the theme colour on dark
+       themes, white on the light one. */
+    --color-name-card: #121212;
+
+    /* Control buttons (.ctl-btn) */
+    --color-control-bg: #2b2b2b;        /* gradient start */
+    --color-control-bg-2: #151515;      /* gradient end */
+    --color-control-text: #fff;
+    --color-control-border: rgba(255, 255, 255, .25);
+    --color-control-glow: rgba(255, 204, 0, .35); /* hover glow */
+
+    /* Mobile top bar and menu drawers */
+    --color-menu-bg: rgba(0, 0, 0, .96);
+}
 `
 
 var head = document.getElementsByTagName('head')[0];
